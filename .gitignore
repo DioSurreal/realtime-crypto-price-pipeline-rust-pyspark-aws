@@ -1,0 +1,11 @@
+secret.txt
+DEos_8_accessKeys.csv
+
+# Terraform internals
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Rust builds
+target/
