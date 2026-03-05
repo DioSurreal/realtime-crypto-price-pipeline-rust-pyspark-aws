@@ -9,3 +9,4 @@ DEos_8_accessKeys.csv
 
 # Rust builds
 target/
+ingestor-rust/.env
