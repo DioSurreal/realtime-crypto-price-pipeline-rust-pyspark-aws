@@ -1,0 +1,54 @@
+services:
+  spark-master:
+    image: bitnamilegacy/spark:3.5.1
+    environment:
+      - SPARK_MODE=master
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./pyspark-job:/opt/bitnami/spark/jobs
+
+  spark-worker:
+    image: bitnamilegacy/spark:3.5.1
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=1
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+    depends_on:
+      - spark-master
+    volumes:
+      - ./pyspark-job:/opt/bitnami/spark/jobs
+
+  pyspark-notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: realtime-pyspark-notebook:latest
+    user: root
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes
+    volumes:
+      - ./pyspark-job:/home/jovyan/work
+      - ./.env:/home/jovyan/work/.env
+  airflow:
+    image: apache/airflow:2.8.1
+    user: "${AIRFLOW_UID:-50000}:0"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./pyspark-job:/opt/airflow/jobs # แชร์โฟลเดอร์เดียวกับ Spark
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+    ports:
+      - "8085:8080"
+    depends_on:
+      - postgres

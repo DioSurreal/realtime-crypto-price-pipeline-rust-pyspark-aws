@@ -1,6 +1,5 @@
 secret.txt
 DEos_8_accessKeys.csv
-
 # Terraform internals
 .terraform/
 *.tfstate
@@ -9,4 +8,7 @@ DEos_8_accessKeys.csv
 
 # Rust builds
 target/
-ingestor-rust/.env
+.env
+
+__pycache__/
+*.pyc
