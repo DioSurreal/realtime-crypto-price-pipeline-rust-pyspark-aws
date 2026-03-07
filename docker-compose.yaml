@@ -37,18 +37,3 @@ services:
     volumes:
       - ./pyspark-job:/home/jovyan/work
       - ./.env:/home/jovyan/work/.env
-  airflow:
-    image: apache/airflow:2.8.1
-    user: "${AIRFLOW_UID:-50000}:0"
-    volumes:
-      - ./dags:/opt/airflow/dags
-      - ./logs:/opt/airflow/logs
-      - ./plugins:/opt/airflow/plugins
-      - ./pyspark-job:/opt/airflow/jobs # แชร์โฟลเดอร์เดียวกับ Spark
-    environment:
-      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
-    ports:
-      - "8085:8080"
-    depends_on:
-      - postgres
