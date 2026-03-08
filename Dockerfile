@@ -12,6 +12,5 @@ RUN pip install --no-cache-dir \
     pandas \
     numpy \
     scikit-learn \
-    pyarrow
-
+    pyarrow 
 USER jovyan
