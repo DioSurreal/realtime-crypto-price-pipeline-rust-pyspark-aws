@@ -13,3 +13,4 @@ aws-config = "1.1"
 aws-sdk-s3 = "1.17"
 chrono = "0.4" 
 dotenvy = "0.15"
+rdkafka = { version = "0.36", features = ["cmake-build", "tokio"] }

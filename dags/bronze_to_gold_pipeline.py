@@ -30,8 +30,10 @@ def build_spark_env() -> dict[str, str]:
     env = {key: os.getenv(key, "") for key in REQUIRED_ENV_VARS}
     # Airflow image has pyspark installed via pip, not /opt/bitnami/spark.
     env["SPARK_HOME"] = PYSPARK_HOME
-    env["GOLD_RUN_MODE"] = os.getenv("GOLD_RUN_MODE", "batch")
+    env["GOLD_RUN_MODE"] = os.getenv("GOLD_RUN_MODE", "stream")
     env["GOLD_WATERMARK_DELAY"] = os.getenv("GOLD_WATERMARK_DELAY", "10 minutes")
+    env["KAFKA_BOOTSTRAP_SERVERS"] = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092")
+    env["KAFKA_SILVER_TOPIC"] = os.getenv("KAFKA_SILVER_TOPIC", "crypto-silver")
     return env
 
 

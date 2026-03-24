@@ -1,20 +1,29 @@
-﻿from datetime import datetime
+﻿# n = int(input())
+# arr= []
 
-from airflow import DAG
-from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+# for i in range(n):
+#   x = float(input())
+#   arr.append(x)
 
-with DAG(
-    dag_id="spark_test_pipeline",
-    start_date=datetime(2026, 3, 1),
-    schedule=None,
-    catchup=False,
-) as dag:
-    submit_job = SparkSubmitOperator(
-        task_id="run_pyspark_script",
-        conn_id="spark_default",
-        application="/opt/airflow/pyspark-job/bronze_to_silver.py",
-        packages="org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262",
-        verbose=True,
-    )
+# mu = sum(arr)/n
+# mu_r = round(mu,5)
+# term1 = sum((ele - mu)**2 for ele in arr)
+# sigma = (term1/n)**0.5
+# sigma_r = round(sigma,5)
+# print(f"average = {mu_r} sd = {sigma_r}")
+# print(term1)
+n = int(input())
+arr = []
+hold = []
+for i in range(n):
+  x = int(input())
+  arr.append(x)
+  
+  
+for i in range(n):  
+  left = arr[(i - 1) % n] 
+  right = arr[(i + 1) % n]
+  if left > arr[i] and arr[i] < right:
+    hold.append(i)
 
-    submit_job
+print(hold)

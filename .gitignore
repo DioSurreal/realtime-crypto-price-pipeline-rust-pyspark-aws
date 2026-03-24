@@ -13,3 +13,6 @@ target/
 __pycache__/
 *.pyc
 logs
+test_pyspark.py
+app.py
+.checkpoints
